@@ -1,66 +1,93 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+'use client';
+
+import React, { useEffect, useState } from 'react';
+import { WeatherData } from '@/types/weather.types';
+import { LocationService } from '@/services/locationService';
+import { WeatherService } from '@/services/weatherService';
+import LoadingSpinner from '@/components/LoadingSpinner';
+import WeatherBackground from '@/components/WeatherBackground';
+import WeatherCard from '@/components/WeatherCard';
+import ForecastCalendar from '@/components/ForecastCalendar';
+import styles from './page.module.css';
 
 export default function Home() {
-  return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>To get started, edit the page.tsx file.</h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+  const [weatherData, setWeatherData] = useState<WeatherData | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    const fetchWeatherData = async () => {
+      try {
+        setLoading(true);
+        setError(null);
+
+        // Get user's location
+        const location = await LocationService.getCurrentLocation();
+
+        // Fetch weather data for 16 days (Open-Meteo free tier limit)
+        const data = await WeatherService.getWeatherData(location, 16);
+
+        setWeatherData(data);
+      } catch (err) {
+        console.error('Error fetching weather data:', err);
+        setError('Failed to load weather data. Please try again later.');
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchWeatherData();
+  }, []);
+
+  if (loading) {
+    return <LoadingSpinner />;
+  }
+
+  if (error || !weatherData) {
+    return (
+      <div className={styles.error}>
+        <div className={styles.errorCard}>
+          <h2>⚠️ Error</h2>
+          <p>{error || 'Unable to load weather data'}</p>
+          <button
+            className={styles.retryBtn}
+            onClick={() => window.location.reload()}
+          >
+            Retry
+          </button>
         </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </div>
+    );
+  }
+
+  return (
+    <>
+      <WeatherBackground condition={weatherData.current.condition} />
+
+      <main className={styles.main}>
+        <div className={styles.container}>
+          <header className={styles.header}>
+            <h1 className={styles.title}>Weather Dashboard</h1>
+            <p className={styles.subtitle}>
+              Real-time weather forecast with dynamic backgrounds
+            </p>
+          </header>
+
+          <WeatherCard
+            weather={weatherData.current}
+            location={weatherData.location}
+          />
+
+          <ForecastCalendar forecasts={weatherData.daily} />
+
+          <footer className={styles.footer}>
+            <p>Powered by Open-Meteo API</p>
+            <p className={styles.lastUpdate}>
+              Last updated: {new Date(weatherData.current.timestamp).toLocaleTimeString()}
+            </p>
+          </footer>
         </div>
       </main>
-    </div>
+    </>
   );
 }
