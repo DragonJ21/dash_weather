@@ -24,11 +24,12 @@
     display: flex;
     gap: 4px;
     background: var(--glass-bg);
-    backdrop-filter: blur(var(--glass-blur));
+    backdrop-filter: blur(var(--glass-blur)) saturate(180%);
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(180%);
     border: 1px solid var(--glass-border);
     border-radius: var(--radius-full);
     padding: 4px;
-    box-shadow: var(--glass-inner-glow);
+    box-shadow: var(--glass-inner-glow), var(--glass-shadow);
 }
 
 .btn {
@@ -87,10 +88,13 @@
 
 .forecastCard {
     background: var(--glass-bg);
-    backdrop-filter: blur(var(--glass-blur));
-    -webkit-backdrop-filter: blur(var(--glass-blur));
+    backdrop-filter: blur(var(--glass-blur)) saturate(180%);
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(180%);
     border: 1px solid var(--glass-border);
-    box-shadow: var(--glass-shadow), var(--glass-inner-glow);
+    box-shadow:
+        var(--glass-shadow),
+        var(--glass-inner-glow),
+        inset 0 0 40px rgba(100, 100, 180, 0.1);
     border-radius: var(--radius-md);
     padding: var(--spacing-md);
     text-align: center;
