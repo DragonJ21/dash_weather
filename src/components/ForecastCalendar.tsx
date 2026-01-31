@@ -1,14 +1,16 @@
 'use client';
 
 import React, { useState } from 'react';
-import { DailyForecast, ForecastDays } from '@/types/weather.types';
+import { DailyForecast, ForecastDays, WeatherCondition } from '@/types/weather.types';
+import ElementOverlay from './ElementOverlay';
 import styles from './ForecastCalendar.module.css';
 
 interface ForecastCalendarProps {
     forecasts: DailyForecast[];
+    currentCondition: WeatherCondition;
 }
 
-export default function ForecastCalendar({ forecasts }: ForecastCalendarProps) {
+export default function ForecastCalendar({ forecasts, currentCondition }: ForecastCalendarProps) {
     const [selectedDays, setSelectedDays] = useState<ForecastDays>(7);
 
     const displayedForecasts = forecasts.slice(0, selectedDays);
@@ -61,19 +63,25 @@ export default function ForecastCalendar({ forecasts }: ForecastCalendarProps) {
 
             <div className={styles.forecastGrid}>
                 {displayedForecasts.map((forecast, index) => (
-                    <div key={index} className={styles.forecastCard}>
-                        <div className={styles.dayName}>{getDayName(forecast.date)}</div>
-                        <div className={styles.date}>{formatDate(forecast.date)}</div>
-                        <div className={styles.icon}>{forecast.icon}</div>
-                        <div className={styles.temps}>
-                            <span className={styles.tempMax}>{forecast.tempMax}°</span>
-                            <span className={styles.tempMin}>{forecast.tempMin}°</span>
+                    <ElementOverlay
+                        key={index}
+                        condition={currentCondition}
+                        className={styles.forecastCardWrapper}
+                    >
+                        <div className={styles.forecastCard}>
+                            <div className={styles.dayName}>{getDayName(forecast.date)}</div>
+                            <div className={styles.date}>{formatDate(forecast.date)}</div>
+                            <div className={styles.icon}>{forecast.icon}</div>
+                            <div className={styles.temps}>
+                                <span className={styles.tempMax}>{forecast.tempMax}°</span>
+                                <span className={styles.tempMin}>{forecast.tempMin}°</span>
+                            </div>
+                            <div className={styles.precipitation}>
+                                💧 {forecast.precipitationProbability}%
+                            </div>
+                            <div className={styles.description}>{forecast.description}</div>
                         </div>
-                        <div className={styles.precipitation}>
-                            💧 {forecast.precipitationProbability}%
-                        </div>
-                        <div className={styles.description}>{forecast.description}</div>
-                    </div>
+                    </ElementOverlay>
                 ))}
             </div>
         </div>

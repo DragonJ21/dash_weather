@@ -1,0 +1,231 @@
+.promptContainer {
+    position: fixed;
+    bottom: var(--spacing-lg);
+    right: var(--spacing-lg);
+    z-index: 1000;
+    animation: slideInUp 0.4s ease-out;
+}
+
+.promptContainer.exiting {
+    animation: slideOutDown 0.3s ease-in forwards;
+}
+
+.promptCard {
+    background: rgba(30, 50, 80, 0.85);
+    backdrop-filter: blur(40px) saturate(180%);
+    -webkit-backdrop-filter: blur(40px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-lg);
+    box-shadow:
+        0 8px 32px rgba(0, 0, 0, 0.5),
+        inset 0 1px 2px rgba(255, 255, 255, 0.2),
+        inset 0 0 60px rgba(100, 150, 200, 0.1);
+    max-width: 320px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-md);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Animated gradient border */
+.promptCard::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg,
+            #00d4ff,
+            #00ff88,
+            #00d4ff);
+    background-size: 200% 100%;
+    animation: gradientFlow 3s linear infinite;
+}
+
+.iconContainer {
+    position: relative;
+    width: 70px;
+    height: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.waterDrop {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: dropBounce 2s ease-in-out infinite;
+}
+
+.dropletEmoji {
+    font-size: 3rem;
+    filter: drop-shadow(0 4px 8px rgba(0, 150, 255, 0.4));
+}
+
+.ripple {
+    position: absolute;
+    bottom: 5px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 40px;
+    height: 10px;
+    border-radius: 50%;
+    background: radial-gradient(ellipse,
+            rgba(100, 200, 255, 0.6) 0%,
+            transparent 70%);
+    animation: rippleEffect 2s ease-out infinite;
+}
+
+.content {
+    text-align: center;
+}
+
+.title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--color-text-primary);
+    margin-bottom: var(--spacing-xs);
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.message {
+    font-size: 0.95rem;
+    color: var(--color-text-secondary);
+    line-height: 1.5;
+}
+
+.dismissBtn {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    padding: var(--spacing-sm) var(--spacing-lg);
+    background: linear-gradient(135deg, rgba(0, 200, 150, 0.3), rgba(0, 150, 255, 0.3));
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: var(--radius-full);
+    color: var(--color-text-primary);
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.dismissBtn:hover {
+    background: linear-gradient(135deg, rgba(0, 200, 150, 0.5), rgba(0, 150, 255, 0.5));
+    transform: scale(1.05);
+    box-shadow: 0 4px 16px rgba(0, 200, 150, 0.3);
+}
+
+.dismissBtn:active {
+    transform: scale(0.98);
+}
+
+.checkmark {
+    display: inline-block;
+    transition: transform 0.2s ease;
+}
+
+.dismissBtn:hover .checkmark {
+    transform: scale(1.2);
+}
+
+/* Animations */
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideOutDown {
+    from {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    to {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+}
+
+@keyframes dropBounce {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+@keyframes rippleEffect {
+    0% {
+        transform: translateX(-50%) scale(0.5);
+        opacity: 0.8;
+    }
+
+    100% {
+        transform: translateX(-50%) scale(2);
+        opacity: 0;
+    }
+}
+
+@keyframes gradientFlow {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    100% {
+        background-position: 200% 50%;
+    }
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .promptContainer {
+        bottom: var(--spacing-md);
+        right: var(--spacing-md);
+        left: var(--spacing-md);
+    }
+
+    .promptCard {
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .promptContainer {
+        bottom: var(--spacing-sm);
+        right: var(--spacing-sm);
+        left: var(--spacing-sm);
+    }
+
+    .promptCard {
+        padding: var(--spacing-md);
+    }
+
+    .dropletEmoji {
+        font-size: 2.5rem;
+    }
+
+    .title {
+        font-size: 1.1rem;
+    }
+
+    .message {
+        font-size: 0.9rem;
+    }
+}
