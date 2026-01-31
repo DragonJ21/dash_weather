@@ -17,6 +17,7 @@
     font-weight: 600;
     color: var(--color-text-primary);
     margin: 0;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
 }
 
 .btnGroup {
@@ -27,6 +28,7 @@
     border: 1px solid var(--glass-border);
     border-radius: var(--radius-full);
     padding: 4px;
+    box-shadow: var(--glass-inner-glow);
 }
 
 .btn {
@@ -48,6 +50,7 @@
 
 .btn.active {
     background: rgba(255, 255, 255, 0.25);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
 }
 
 .forecastGrid {
@@ -78,22 +81,45 @@
     background: rgba(255, 255, 255, 0.3);
 }
 
+.forecastCardWrapper {
+    display: block;
+}
+
 .forecastCard {
     background: var(--glass-bg);
     backdrop-filter: blur(var(--glass-blur));
     -webkit-backdrop-filter: blur(var(--glass-blur));
     border: 1px solid var(--glass-border);
-    box-shadow: var(--glass-shadow);
+    box-shadow: var(--glass-shadow), var(--glass-inner-glow);
     border-radius: var(--radius-md);
     padding: var(--spacing-md);
     text-align: center;
     transition: all var(--transition-normal);
     animation: slideIn 0.5s ease-out;
+    position: relative;
+    overflow: hidden;
+    height: 100%;
+}
+
+/* Top edge glow line */
+.forecastCard::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg,
+            transparent 0%,
+            var(--glass-border-glow) 50%,
+            transparent 100%);
+    opacity: 0.5;
 }
 
 .forecastCard:hover {
     transform: translateY(-4px);
-    box-shadow: 0 12px 40px 0 rgba(31, 38, 135, 0.45);
+    box-shadow: var(--glass-shadow-lg), var(--glass-inner-glow);
+    border-color: var(--glass-border-glow);
 }
 
 .dayName {
@@ -113,6 +139,7 @@
     font-size: 3rem;
     margin: var(--spacing-sm) 0;
     animation: float 3s ease-in-out infinite;
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.15));
 }
 
 .temps {
@@ -126,6 +153,7 @@
 
 .tempMax {
     color: var(--color-text-primary);
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
 }
 
 .tempMin {
@@ -136,6 +164,10 @@
     font-size: 0.9rem;
     color: var(--color-text-secondary);
     margin: var(--spacing-xs) 0;
+    padding: 4px 8px;
+    background: rgba(100, 180, 255, 0.15);
+    border-radius: var(--radius-full);
+    display: inline-block;
 }
 
 .description {

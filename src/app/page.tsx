@@ -8,6 +8,7 @@ import LoadingSpinner from '@/components/LoadingSpinner';
 import WeatherBackground from '@/components/WeatherBackground';
 import WeatherCard from '@/components/WeatherCard';
 import ForecastCalendar from '@/components/ForecastCalendar';
+import HydrationPrompt from '@/components/HydrationPrompt';
 import styles from './page.module.css';
 
 export default function Home() {
@@ -76,9 +77,13 @@ export default function Home() {
           <WeatherCard
             weather={weatherData.current}
             location={weatherData.location}
+            condition={weatherData.current.condition}
           />
 
-          <ForecastCalendar forecasts={weatherData.daily} />
+          <ForecastCalendar
+            forecasts={weatherData.daily}
+            currentCondition={weatherData.current.condition}
+          />
 
           <footer className={styles.footer}>
             <p>Powered by Open-Meteo API</p>
@@ -88,6 +93,12 @@ export default function Home() {
           </footer>
         </div>
       </main>
+
+      {/* Hydration reminder for hot sunny days */}
+      <HydrationPrompt
+        temperature={weatherData.current.temperature}
+        condition={weatherData.current.condition}
+      />
     </>
   );
 }
